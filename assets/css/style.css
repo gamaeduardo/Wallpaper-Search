@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+:root {
+    --primary-color: #070c1c;
+    --primary-color-adjust: #070e1b;
+    --secondary-color: #131529a3;
+    --terciary-color: #626970;
+
+    --font-primary-color: #c4cee8;
+    --font-secondary-color: #98a1af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    font-family: "Open Sans", sans-serif;
+}
+
+nav {
+    width: 13%;
+    background: linear-gradient(5deg,#121326, var(--primary-color-adjust) );
+    border-right: 1px solid rgba(33, 40, 49, 0.658);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.enterprise {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.enterprise h1 {
+    font-size: 30px;
+    color: var(--font-primary-color);
+    font-weight: 500;
+}
+
+.enterprise .logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.search-chats {
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary-color), rgb(23, 24, 36), var(--primary-color-adjust));
+    border: 1px solid rgba(33, 40, 49, 0.658);
+    height: 3.8vh;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
+}
+
+.search-chats span {
+    color: var(--font-secondary-color);
+}
+
+.search-chats input {
+    border: none;
+    background-color: transparent;
+    outline: none;
+    width: 80%;
+    color: var(--font-secondary-color);
+    font-size: 14px;
+}
+
+.search-chats input::placeholder {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 500;
+}
+
+li {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+li ul {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--font-secondary-color);
+}
+
+li span {
+    font-size: 50px;
+}
+
+.chats-area {
+    width: 100%;
+    height: 50vh;
+}
+
+.account-area {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.account-area > span {
+    color: var(--font-primary-color);
+    font-size: 30px;
+}
+
+.account-area img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(33, 40, 49, 0.863);
+}
+
+.account-area h1{
+    color: var(--font-primary-color);
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.account-area h1 span {
+    color: var(--font-secondary-color);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+main {
+    background: linear-gradient(5deg,#0b0c1a, var(--primary-color) );
+    width: 87%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header-items {
+    margin-top: 10px;
+    width: 98%;
+    display: flex;
+    height: 5vh;
+    justify-content: space-between;
+}
+
+.header-items button {
+    background-color: transparent;
+    border: 1px solid rgba(33, 40, 49, 0.658);
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 14px;
+    color: var(--font-primary-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 5px;
+    cursor: pointer;
+    font-weight: 500;
+
+}
+
+.wallpapers-view-area {
+    height: 40vh;
+    width: 60%;
+    margin: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    justify-content: flex-start;
+    transition: height 1s ease, transform 0.3s ease, color 0.2s ease;
+}
+
+.wallpapers-view-area.view-images {
+    height: 65vh;
+    overflow-y: auto;
+    margin: 30px;
+}
+
+.wallpapers-view-area.view-images::-webkit-scrollbar {
+    display: none;
+}
+
+.wallpapers-view-area.view-images h1, .wallpapers-view-area.view-images .circle-ai {
+    opacity: 0;
+}
+
+.wallpapers-view-area .circle-ai {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #e0cfcf, #078cdf, #c62f2f, #76d6d8);
+    margin-bottom: 30px;
+    box-shadow:
+    0 0 8px 1px #b8b8ed,
+    2px 2px 6px 1px #6bd9f5aa;
+    transition: opacity 1s ease;
+}
+
+.wallpapers-view-area h1 {
+    width: 50%;
+    text-align: center;
+    color: var(--font-primary-color);
+    font-size: 30px;
+    font-weight: 500;
+    transition: opacity 1s ease;
+}
+
+.wallpapers-search-area {
+    color: var(--font-primary-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 60%;
+}
+
+.search-input {
+    height: 20vh;
+    background-color: var(--secondary-color);
+    border: 1.5px solid rgba(33, 40, 49, 0.658);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.search-input input {
+    color: var(--font-secondary-color);
+    background-color: transparent;
+    border: none;
+    outline: none;
+    margin: 10px;
+    width: 90%;
+    height: 5vh;
+    font-size: 18px;
+    margin-left: 20px;
+}
+
+.search-input input::placeholder {
+    color: var(--font-secondary-color);
+}
+
+.search-input button {
+    background-color: var(--secondary-color);
+    border: 1.5px solid rgba(33, 40, 49, 0.658);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 14px;
+    color: var(--font-primary-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 5px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+
+.search-input button.outlined {
+    border: none;
+    background-color: transparent;
+}
+
+.action-buttons {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.options-search {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    opacity: 1;
+    transform: translateY(0px);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
+}
+
+.search-input span {
+    color: var(--font-primary-color);
+    font-size: 20px;
+}
+
+.options-search div {
+    border: 1.5px solid rgba(33, 40, 49, 0.658);
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+    width: 32%;
+    height: 10vh;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.options-search h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.options-search p {
+    color: var(--font-secondary-color);
+    font-size: 12px;
+}
+
+.options-search.sumir {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 3s ease, color 0.2s ease;
+}
+
+.user-text-modal {
+    background-color: var(--secondary-color);
+    border: 1.5px solid rgba(33, 40, 49, 0.658);
+    padding: 20px 40px;
+    border-radius: 15px 15px 0px 15px;
+    color: var(--font-primary-color);
+    align-self: flex-end;
+    margin: 20px;
+    max-width: 60%;
+    height: auto;
+    overflow-wrap: break-word;
+}
+
+.answer-modal {
+    background-color: var(--primary-color);
+    border: 1.5px solid rgba(33, 40, 49, 0.658);
+    padding: 20px 40px;
+    border-radius: 15px 15px 15px 0px;
+    color: var(--font-primary-color);
+    align-self: flex-start;
+    margin: 20px;
+    max-width: 60%;
+    height: auto;
+    overflow-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 30px;
+}
+
+.answer-modal span {
+    color: var(--font-secondary-color);
+    text-transform: capitalize;
+}
+
+.quad-images-area {
+    width: 100%;
+    height: auto;
+    margin-top: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.quad-images-area div {
+    width: 180px;
+    height: 180px;
+    background-color: rgba(33, 40, 49, 0.178);
+    margin: 7px;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-image 0.5s;
+    animation: loading 5s infinite ease-in-out;
+}
+
+.quad-images-area div span {
+    font-size: 50px;
+}
+
+
+@keyframes loading{
+    0%{
+        background-color: rgba(33, 40, 49, 0.178);
+    }
+    50% {
+        background-color: rgba(41, 54, 72, 0.178);
+    }
+    100%{
+        background-color: rgba(33, 40, 49, 0.178);
+    }
+}
