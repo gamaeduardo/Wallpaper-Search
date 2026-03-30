@@ -1,15 +1,29 @@
 const apiKeyUnsplash = 'Rk-jxwSHQYs8biS7u-zUws9Rf-Vt0tTX19UvX72Sl9A';
 const apiKeyWallhaven = 'MT9clhTFRJxV1pOsdxqkP2ZQroEyx03h';
 const apiKeyPixabay = '55218397-8739e5b80171409719bb2df25';
+const apiKeyPexels = 'xDiHw4qWrxxMtGw85BGiDUR5aRDP4FihHCQI7feBfxeshVotbdz9yyFL';
+const apiKeyPollinations = 'sk_cNL060EODQ1fW7nyfj8uBogYvPPduZb8';
+const apiKeyGiphy = 'yDFu2cp4NitFweYpda3iNBMWu4onLj2B';
+const apiKeyRawg = 'b3a63a94af8d49ca94ac0c3b525cd798';
 
 const buttonSend = document.querySelector('#button-send')
 let wallpapersViewArea = document.querySelector('.wallpapers-view-area')
+let createImage = document.querySelector('#create-image')
+let createImageOn = false
 let inicialSend = true
 let quadId = 1
+let infoImagesSaved = []
 
 buttonSend.addEventListener('click', function() {
     document.querySelector('#input-user').value == '' ? null : enviar()
 })
+
+createImage.addEventListener('click', function() {
+    createImageOn == false ? createImageOn = true : createImageOn = false
+    console.log(createImageOn)
+})
+
+
 
 document.querySelector('#input-user').addEventListener('keydown', function(e) {
     if (e.key == "Enter" && document.querySelector('#input-user').value != '') {
@@ -84,18 +98,48 @@ function gerarResposta(prompt) {
     const quadImages = document.createElement('div')
     quadImages.classList.add(`quad-images-area`)
     quadImages.classList.add(`quad-${quadId}`)
-    quadImages.appendChild(document.createElement('div'))
-    quadImages.appendChild(document.createElement('div'))
-    quadImages.appendChild(document.createElement('div'))
-    quadImages.appendChild(document.createElement('div'))
+
+    const d1 = document.createElement('div')
+    const d2 = document.createElement('div')
+    const d3 = document.createElement('div')
+    const d4 = document.createElement('div')
+
+    d1.addEventListener('click', function() {
+        abrirImagem((getComputedStyle(d1)).getPropertyValue('background-image'), d1.parentElement.className, "position-1")
+    })
+    d2.addEventListener('click', function() {
+        abrirImagem((getComputedStyle(d2)).getPropertyValue('background-image'), d2.parentElement.className, "position-2")
+    })
+    d3.addEventListener('click', function() {
+        abrirImagem((getComputedStyle(d3)).getPropertyValue('background-image'), d3.parentElement.className, "position-3")
+    })
+    d4.addEventListener('click', function() {
+        abrirImagem((getComputedStyle(d4)).getPropertyValue('background-image'), d4.parentElement.className, "position-4")
+    })
+
+    quadImages.appendChild(d1)
+    quadImages.appendChild(d2)
+    quadImages.appendChild(d3)
+    quadImages.appendChild(d4)
 
     div.appendChild(answerText)
     div.appendChild(promptText)
     div.appendChild(quadImages)
     wallpapersViewArea.appendChild(div)
 
-    const motor = "pixabay"
-    buscarImagens(prompt, quadId, motor)
+    if (createImageOn == false) {
+        const selectMotor = document.querySelector('#select-motor')
+        const motor = selectMotor.options[selectMotor.selectedIndex].value
+        console.log(motor)
+
+
+        buscarImagens(prompt, quadId, motor)
+    }
+    else {
+        construirImagem(prompt, quadId)
+    }
+    
+
     quadId++
     wallpapersViewArea.scrollTo({
         top: wallpapersViewArea.scrollHeight,
@@ -126,14 +170,44 @@ function buscarImagens(tema,id, motor) {
             nome: "Pixabay",
             url: `https://pixabay.com/api/?key=${apiKeyPixabay}&q=${tema}&per_page=4&image_type=all`,
             path: 'hits'
+        },
+        giphy: {
+            logo: null,
+            foco: "Gifs/Adesivos Animados",
+            nome: "Giphy",
+            url: `https://api.giphy.com/v1/gifs/search?api_key=${apiKeyGiphy}&q=${tema}&limit=4`,
+            path: 'data'
+        },
+        rawg: {
+            logo: null,
+            foco: "Imagens relacionadas a Jogos",
+            nome: "Rawg",
+            url: `https://api.rawg.io/api/games?key=${apiKeyRawg}&search=${tema}&page_size=4`,
+            path: 'results'
+        },
+        pexels: {
+            logo: null,
+            foco: "Ilustrações/Geral",
+            nome: "Pexels",
+            url: `https://api.pexels.com/v1/search?query=${tema}&per_page=4`,
+            path: 'photos',
+            headers: { 'Authorization': apiKeyPexels }
         }
 
     }
 
     const motorConfig = searchMotors[motor]
     const link = searchMotors[motor].url
+    let motorAjustado
 
-    fetch( motor == "wallhaven" ? 'https://api.allorigins.win/raw?url=' + encodeURIComponent(link) : link)
+    if (motor == "wallhaven") {
+        motorAjustado = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(link)
+    }
+    else {
+        motorAjustado = link
+    }
+
+    fetch(motorAjustado, { headers: motorConfig.headers || {} })
         .then(resposta => resposta.json())
         .then(dados => {
             // 'dados' é o Objeto principal.
@@ -150,30 +224,120 @@ function buscarImagens(tema,id, motor) {
         });
 }
 
+// ARRUMAR
+function construirImagem(tema, id) {
+    const listaDeFotos = []
+
+    for(let i = 1; i <= 4; i++) {
+        const seed = Math.floor(Math.random() * 1000000)
+
+        const temaTratado = encodeURIComponent(tema)
+        listaDeFotos.push({
+            url: `https://image.pollinations.ai/prompt/${temaTratado}?seed=${seed}&model=flux&width=1080&height=1920&nologo=true`,
+            tema: tema
+        })
+        console.log(listaDeFotos)
+    }
+
+    exibirImagem(listaDeFotos, id, "pollinations")
+}
+
+
 function exibirImagem(fotos, id, motor) {
     console.log(`Foram encontradas ${fotos.length} fotos.`);
     let contador = 1
-    // Percorrendo o Array de Objetos
+    let idInfoImage
+    let firstTag
+    
     const apenasQuatro = fotos.slice(0, 4)
     apenasQuatro.forEach((foto, index) => {
-        // Aqui você acessa as propriedades do objeto 'foto'
-        // const info = {
-        //     posicao: index + 1,
-        //     autor: foto.user.name, // Objeto dentro de objeto
-        //     linkOriginal: foto.urls.raw,
-        //     descricao: foto.alt_description || "Sem descrição",
-        //     likes: foto.likes
-        // };
 
         if (motor == "unsplash") {
             document.querySelector(`.quad-${id} div:nth-child(${contador})`).style.backgroundImage = `url(${foto.urls.regular})`
+            idInfoImage = {
+                id: `quad-${id}`,
+                item: `position-${contador}`,
+                website: 'unsplash',
+                title: foto.alt_description,
+                author: foto.user.name,
+                url: foto.links.html
+            }
+            infoImagesSaved.push(idInfoImage)
         }
         if (motor == "wallhaven") {
             document.querySelector(`.quad-${id} div:nth-child(${contador})`).style.backgroundImage = `url(${foto.thumbs.large})`
+            idInfoImage = {
+                id: `quad-${id}`,
+                item: `position-${contador}`,
+                website: 'wallhaven',
+                title: `Wallpaper ${foto.resolution}`,
+                author: "Wallhaven Community",
+                url: foto.url
+            }
+            infoImagesSaved.push(idInfoImage)
         }
         if (motor == "pixabay") {
             document.querySelector(`.quad-${id} div:nth-child(${contador})`).style.backgroundImage = `url(${foto.largeImageURL})`
+            firstTag = foto.tags.split(',')[0]
+            idInfoImage = {
+                id: `quad-${id}`,
+                item: `position-${contador}`,
+                website: 'pixabay',
+                title: firstTag,
+                author: foto.user,
+                url: foto.pageURL
+            }
+            infoImagesSaved.push(idInfoImage)
         }
+        if (motor == "giphy") {
+            document.querySelector(`.quad-${id} div:nth-child(${contador})`).style.backgroundImage = `url(${foto.images.original.url})`
+            idInfoImage = {
+                id: `quad-${id}`,
+                item: `position-${contador}`,
+                website: 'giphy',
+                title: foto.title || "Gif of Giphy Community",
+                author: foto.username || "Giphy Community",
+                url: foto.pageURL
+            }
+            infoImagesSaved.push(idInfoImage)
+        }
+        if (motor == "rawg") {
+            document.querySelector(`.quad-${id} div:nth-child(${contador})`).style.backgroundImage = `url(${foto.background_image})`
+            idInfoImage = {
+                id: `quad-${id}`,
+                item: `position-${contador}`,
+                website: 'rawg',
+                title: foto.name || "Image of RAWG Cummunity",
+                author: foto.username || "RAWG Cummunity",
+                url: "https://rawg.io/"
+            }
+            infoImagesSaved.push(idInfoImage)
+        }
+        if (motor == "pexels") {
+            document.querySelector(`.quad-${id} div:nth-child(${contador})`).style.backgroundImage = `url(${foto.src.medium})`
+            idInfoImage = {
+                id: `quad-${id}`,
+                item: `position-${contador}`,
+                website: 'pexels',
+                title: foto.alt,
+                author: foto.photographer,
+                url: foto.url
+            }
+            infoImagesSaved.push(idInfoImage)
+        }
+        if (motor == "pollinations") {
+            document.querySelector(`.quad-${id} div:nth-child(${contador})`).style.backgroundImage = `url(${foto.url})`
+            idInfoImage = {
+                id: `quad-${id}`,
+                item: `position-${contador}`,
+                website: 'pollinations',
+                title: `Arte Gerada: ${foto.tema}`,
+                author: 'Pollinations AI',
+                url: foto
+            }
+            infoImagesSaved.push(idInfoImage)
+        }
+
         contador++
     });
 
@@ -184,4 +348,57 @@ function exibirImagem(fotos, id, motor) {
             }
         }
     }
+}
+
+function abrirImagem(urlImage, idQuadParent, idQuadChild) {
+    const layer = document.querySelector('.layer-image-view')
+    const image = document.querySelector('.image-area img')
+    const nav = document.querySelector('nav')
+    const main = document.querySelector('main')
+    const website = document.querySelector('.website-credits h1 a')
+    const author = document.querySelector('.author-credits h2')
+    const title = document.querySelector('.author-credits h1')
+    const buttonLink = document.querySelector('.actions-view button a')
+
+    const parent = idQuadParent.slice(idQuadParent.indexOf(' ') + 1)
+    const child = idQuadChild
+
+
+    const imageInfoSelect = infoImagesSaved.find(obj => obj.id == parent && obj.item == child)
+    
+    website.innerHTML = imageInfoSelect.website
+    author.innerHTML = imageInfoSelect.author
+    title.innerHTML = imageInfoSelect.title
+    buttonLink.href = imageInfoSelect.url
+    
+
+
+
+
+    image.src = urlImage.slice(5, -2)
+    layer.style.display = 'flex'
+    setTimeout(() => {
+        layer.style.opacity = 1
+        nav.classList.add('blur')
+        main.classList.add('blur')
+    }, 200);
+
+    console.log(infoImagesSaved)
+
+}
+
+function fecharImagem() {
+    const layer = document.querySelector('.layer-image-view')
+    const nav = document.querySelector('nav')
+    const main = document.querySelector('main')
+
+
+    layer.style.opacity = 0
+    setTimeout(() => {
+        layer.style.display = 'none'
+    }, 200);
+
+    nav.classList.remove('blur')
+    main.classList.remove('blur')
+
 }

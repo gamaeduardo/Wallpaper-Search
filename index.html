@@ -11,7 +11,7 @@
     <nav class="saved-images-area">
         <div class="enterprise">
             <img src="assets/img/logo.webp" alt="" class="logo">
-            <h1 class="enterprise-name">axora</h1>
+            <h1 class="enterprise-name">Lume</h1>
         </div>
         <div class="search-chats">
             <span class="material-symbols-outlined">search</span>
@@ -37,7 +37,14 @@
 
     <main class="search-images-area">
         <section class="header-items">
-            <button>Ai Assistant</button>
+            <select name="motor" id="select-motor" class="select-motor">
+                <option class="option-motor" value="unsplash" selected>Unsplash</option>
+                <option class="option-motor" value="wallhaven">Wallhaven</option>
+                <option class="option-motor" value="pixabay">Pixabay</option>
+                <option class="option-motor" value="pexels">Pexels</option>
+                <option class="option-motor" value="giphy">Giphy</option>
+                <option class="option-motor" value="rawg">Rawg</option>
+            </select>
             <button><span class="material-symbols-outlined">more_horiz</span></button>
         </section>
 
@@ -48,11 +55,11 @@
 
         <section class="wallpapers-search-area">
             <div class="search-input">
-                <input type="text" placeholder="Message AI Chat..." id="input-user">
+                <input type="text" placeholder="Message Image Search..." id="input-user">
                 <div class="action-buttons">
                     <div class="opcional-buttons">
                         <button><span class="material-symbols-outlined">attach_file</span></button>
-                        <button><span class="material-symbols-outlined">palette</span>Create Image</button>
+                        <button id="create-image"><span class="material-symbols-outlined">palette</span>Create Image</button>
                         <button><span class="material-symbols-outlined">captive_portal</span>Search the Web</button>
                     </div>
                     <div class="submit-buttons">
@@ -81,16 +88,23 @@
 
     <section class="layer-image-view">
         <div class="container-infos-view">
+            <div class="close-layer">
+                <span class="material-symbols-outlined" onclick="fecharImagem()">close</span>
+            </div>
             <div class="website-credits">
-                <img src="#" alt="">
-                <h1></h1>
+                <img src="assets/img/logo.webp" alt="">
+                <h1><a href="#">Unsplash</a></h1>
             </div>
             <div class="author-credits">
-                <h1></h1>
-                <h2></h2>
+                <h1>Name Image dfdfddsdfds</h1>
+                <h2>Author</h2>
             </div>
-            <div class="image-area"></div>
-            <div class="actions-view"></div>
+            <div class="image-area">
+                <img src="#" alt="">
+            </div>
+            <div class="actions-view">
+                <button><a href="#" target="_blank">Link</a></button>
+            </div>
         </div>
     </section>
     
